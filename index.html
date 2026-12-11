@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Новогодняя Суета на Кухне — Семейная Аркада</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snowCanvas" class="bg-snow" aria-hidden="true"></canvas>
+
+  <!-- TITLE / LOBBY SCREEN -->
+  <main id="screenLobby" class="screen active lobby-screen">
+    <header class="lobby-header">
+      <div class="badge-year">🎄 СЕМЕЙНАЯ АРКАДА 2027 🎄</div>
+      <h1 class="pixel-title">СУЕТА НА КУХНЕ</h1>
+      <p class="subtitle">Спаси Новый год до боя курантов!</p>
+    </header>
+
+    <div id="challengeBanner" class="challenge-banner hidden"></div>
+
+    <section class="family-photo-card pixel-box">
+      <canvas id="lobbyBannerCanvas" width="240" height="96" class="family-banner-canvas" aria-label="Пиксель-арт семья: Вася, Люда, Олеся, Денис и корги Руби"></canvas>
+      <div class="photo-caption">Вася • Люда • Олеся • Денис + корги Руби 🐾</div>
+    </section>
+
+    <section class="pixel-box setup-card">
+      <div class="field-group">
+        <label class="field-label" for="playerNameInput">Кто играет?</label>
+        <input id="playerNameInput" class="pixel-input" type="text" maxlength="16" placeholder="Введи имя..." value="Вася" />
+        <div class="quick-names">
+          <button type="button" class="chip-btn" data-name="Вася">Вася</button>
+          <button type="button" class="chip-btn" data-name="Люда">Люда</button>
+          <button type="button" class="chip-btn" data-name="Олеся">Олеся</button>
+          <button type="button" class="chip-btn" data-name="Денис">Денис</button>
+          <button type="button" class="chip-btn" data-name="Друг">Друг</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="seedInput">Код кухни (случайный уровень)</label>
+        <div class="seed-row">
+          <input id="seedInput" class="pixel-input" type="text" maxlength="14" value="2027" />
+          <button id="randomSeedBtn" type="button" class="pixel-btn small-btn" title="Случайная кухня">🎲</button>
+        </div>
+        <div class="field-hint">Одинаковый код = одинаковая кухня для баттла с друзьями!</div>
+      </div>
+    </section>
+
+    <section class="hero-section">
+      <h2 class="section-heading">Выбери героя</h2>
+      <div id="heroGrid" class="hero-grid"></div>
+    </section>
+
+    <div class="lobby-actions">
+      <button id="startBtn" type="button" class="pixel-btn primary-btn big-btn">🎄 НАЧАТЬ СУЕТУ!</button>
+      <div class="secondary-row">
+        <button id="openRecordsBtn" type="button" class="pixel-btn">🏆 Рекорды</button>
+        <button id="openAchsBtn" type="button" class="pixel-btn">🎖️ Достижения</button>
+        <button id="lobbyMuteBtn" type="button" class="pixel-btn">🔊 Звук</button>
+      </div>
+    </div>
+
+    <footer class="lobby-footer">
+      Корги Руби засыпает посреди дороги 🐾 • Мама следит за пивом 🔍 • Готовь Оливье, Мандарины, Жаркое и Пирог!
+    </footer>
+  </main>
+
+  <!-- GAME SCREEN -->
+  <section id="screenGame" class="screen game-screen">
+    <div class="hud-top">
+      <div class="hud-stat">
+        <span class="hud-label">ДО 00:00</span>
+        <span id="hudTimer" class="hud-val timer-val">02:30</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">ОЧКИ</span>
+        <span id="hudScore" class="hud-val">0</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">КОМБО</span>
+        <span id="hudCombo" class="hud-val combo-val">x1</span>
+      </div>
+      <div class="hud-btns">
+        <button id="gameMuteBtn" type="button" class="icon-btn" aria-label="Звук">🔊</button>
+        <button id="pauseBtn" type="button" class="icon-btn" aria-label="Пауза">⏸️</button>
+      </div>
+    </div>
+
+    <div id="ordersBar" class="orders-bar"></div>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div class="controls-bar">
+      <div id="joystickZone" class="joystick-zone">
+        <div class="joystick-base">
+          <div id="joystickKnob" class="joystick-knob"></div>
+        </div>
+        <span class="control-caption">ДВИЖЕНИЕ</span>
+      </div>
+
+      <div class="action-zone">
+        <div id="carryingBadge" class="carrying-badge">Руки: пусто</div>
+        <div class="action-buttons">
+          <button id="abilityBtn" type="button" class="touch-btn ability-btn">
+            <span id="abilityLabel">ФИШКА</span>
+            <span id="abilityCd" class="cd-overlay hidden"></span>
+          </button>
+          <button id="actionBtn" type="button" class="touch-btn action-btn">
+            <span id="actionLabel">ВЗЯТЬ</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTCARD / GAME OVER SCREEN -->
+  <section id="screenPostcard" class="screen postcard-screen">
+    <canvas id="fireworksCanvas" class="fireworks-bg" aria-hidden="true"></canvas>
+
+    <div class="postcard-card pixel-box">
+      <div class="postcard-header">
+        <div class="badge-year">🎆 С НОВЫМ ГОДОМ! 🎆</div>
+        <h2 id="rankTitle" class="pixel-title">ПРАЗДНИК СПАСЁН!</h2>
+        <div id="finalScoreText" class="final-score">0 ОЧКОВ</div>
+      </div>
+
+      <div class="postcard-photo-wrap">
+        <canvas id="postcardBannerCanvas" width="240" height="96" class="postcard-banner-canvas" aria-label="Новогодняя пиксельная открытка семьи"></canvas>
+        <div class="postcard-stamp" id="postcardHeroStamp"></div>
+      </div>
+
+      <div id="postcardStats" class="stats-grid"></div>
+      <div id="newAchsBox" class="new-achs hidden"></div>
+
+      <div class="postcard-leaderboard">
+        <h3>🏆 Таблица семьи и друзей</h3>
+        <ol id="postcardLeaderboardList" class="lb-list"></ol>
+      </div>
+
+      <div class="postcard-actions">
+        <button id="shareChallengeBtn" type="button" class="pixel-btn gold-btn">📤 Бросить вызов другу</button>
+        <div class="secondary-row">
+          <button id="replaySameBtn" type="button" class="pixel-btn primary-btn">🔁 Эта же кухня</button>
+          <button id="replayNewBtn" type="button" class="pixel-btn primary-btn">🎲 Новая кухня</button>
+        </div>
+        <button id="backLobbyBtn" type="button" class="pixel-btn">🏠 В меню</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAUSE & INFO MODAL -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card pixel-box">
+      <h3 id="modalTitle" class="modal-title">Пауза</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
