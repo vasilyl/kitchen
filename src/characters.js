@@ -13,7 +13,7 @@ export const HEROES = {
     chopMultiplier: 1.0,
     abilityName: 'Банный веник',
     abilityShort: 'Веник 🌿',
-    abilityDesc: 'Облако пара ускоряет готовку, тушит дым на плите и прячет от мамы с пивом!',
+    abilityDesc: 'Облако пара ускоряет готовку, тушит дым на плите и прячет пиво от Люды!',
     abilityCooldown: 10,
     abilityDuration: 4.5,
   },
