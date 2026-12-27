@@ -311,7 +311,13 @@ function updateJoystick(clientX, clientY) {
   }
   joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
   if (currentGame) {
-    currentGame.setInput(dx / MAX_JOY_RADIUS, dy / MAX_JOY_RADIUS);
+    const norm = Math.min(1, dist / MAX_JOY_RADIUS);
+    if (norm < 0.08) {
+      currentGame.setInput(0, 0);
+    } else {
+      const curved = Math.pow(norm, 1.35);
+      currentGame.setInput((dx / (dist || 1)) * curved, (dy / (dist || 1)) * curved);
+    }
   }
 }
 

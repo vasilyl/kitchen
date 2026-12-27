@@ -693,13 +693,13 @@ export class KitchenGame {
       const iy = this.inputVec.y;
       if (Math.hypot(ix, iy) > 0.1) {
         let spd = this.hero.speed;
-        if (p.coffeeBuff > 0) spd *= 1.48;
-        if (p.beerBuff > 0) spd *= 1.32;
-        if (p.rubyBuff > 0) spd *= 1.15;
-        if (p.saunaBuff > 0) spd *= 1.15;
+        if (p.coffeeBuff > 0) spd *= 1.3;
+        if (p.beerBuff > 0) spd *= 1.2;
+        if (p.rubyBuff > 0) spd *= 1.1;
+        if (p.saunaBuff > 0) spd *= 1.1;
 
         this.moveEntity(p, ix * spd * dt, iy * spd * dt);
-        p.walkPhase += dt * 7;
+        p.walkPhase += dt * 5.5;
         if (Math.abs(ix) > 0.15) p.facing = ix > 0 ? 1 : -1;
         p.dirX = ix;
         p.dirY = iy;
@@ -719,7 +719,7 @@ export class KitchenGame {
           audio.cookReady();
         }
       } else if (st.ready && st.kind === 'stove') {
-        st.burnTimer += dt / 10; // 10s grace period before burning!
+        st.burnTimer += dt / 16; // 16s grace period before burning!
         if (st.burnTimer >= 1) {
           st.ready = false;
           st.burnTimer = 0;
@@ -746,7 +746,7 @@ export class KitchenGame {
     // Orders timers & spawns
     this.orderSpawnTimer -= dt;
     if (this.orderSpawnTimer <= 0) {
-      this.orderSpawnTimer = 11;
+      this.orderSpawnTimer = 15;
       this.spawnOrder();
     }
     for (let i = this.orders.length - 1; i >= 0; i--) {
@@ -830,20 +830,20 @@ export class KitchenGame {
           this.addPopup(`Ам! Руби съел ${targetFood.item.icon}!`, r.x, r.y - 14, '#fda4af');
         } else {
           const ang = Math.atan2(targetFood.y - r.y, targetFood.x - r.x);
-          r.vx = Math.cos(ang) * 58;
-          r.vy = Math.sin(ang) * 58;
+          r.vx = Math.cos(ang) * 42;
+          r.vy = Math.sin(ang) * 42;
         }
       } else {
         // Gently trots toward player when excited or wanders
         const distPlayer = Math.hypot(this.player.x - r.x, this.player.y - r.y);
         if (distPlayer < 90 && distPlayer > 26 && Math.random() < 0.04) {
           const ang = Math.atan2(this.player.y - r.y, this.player.x - r.x);
-          r.vx = Math.cos(ang) * 42;
-          r.vy = Math.sin(ang) * 42;
+          r.vx = Math.cos(ang) * 30;
+          r.vy = Math.sin(ang) * 30;
         } else if (Math.hypot(r.vx, r.vy) < 5 || Math.random() < 0.02) {
           const ang = Math.random() * Math.PI * 2;
-          r.vx = Math.cos(ang) * 34;
-          r.vy = Math.sin(ang) * 34;
+          r.vx = Math.cos(ang) * 24;
+          r.vy = Math.sin(ang) * 24;
         }
       }
 
@@ -874,11 +874,11 @@ export class KitchenGame {
       } else {
         // Chase player!
         const ang = Math.atan2(this.player.y - n.y, this.player.x - n.x);
-        const spd = 76;
+        const spd = 54;
         const dx = Math.cos(ang) * spd * dt;
         const dy = Math.sin(ang) * spd * dt;
         this.moveEntity(n, dx, dy, 8);
-        n.walkPhase += dt * 7;
+        n.walkPhase += dt * 5.5;
         n.facing = dx >= 0 ? 1 : -1;
 
         const dist = Math.hypot(this.player.x - n.x, this.player.y - n.y);
@@ -899,7 +899,7 @@ export class KitchenGame {
           } else {
             // Caught!
             this.player.beerBuff = 0;
-            this.player.stunned = 2.4;
+            this.player.stunned = 1.8;
             n.detectiveMode = false;
             audio.fail();
             this.addPopup('Попался с пивом! 😅', this.player.x, this.player.y - 20, '#f472b6');
@@ -932,7 +932,7 @@ export class KitchenGame {
 
     if (n.target) {
       const ang = Math.atan2(n.target.y - n.y, n.target.x - n.x);
-      const spd = n.heroId === 'vasya' && fridge?.hasBeer ? 56 : 36;
+      const spd = n.heroId === 'vasya' && fridge?.hasBeer ? 40 : 26;
       const dx = Math.cos(ang) * spd * dt;
       const dy = Math.sin(ang) * spd * dt;
       this.moveEntity(n, dx, dy, 8);
